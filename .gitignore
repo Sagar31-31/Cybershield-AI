@@ -23,3 +23,10 @@ venv/
 # ML temporary files
 *.tmp
 *.cache
+# Backup files
+*.bak
+*.backup
+*.pre_optimization.bak
+
+# Backup ML models
+backend/models/backup/
