@@ -1,0 +1,6 @@
+{
+  "name": "CyberShield AI",
+  "description": "Academic network traffic inspection and machine learning intrusion classification dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
