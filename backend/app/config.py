@@ -25,6 +25,7 @@ DEFAULT_CORS_ORIGINS = [
     "http://127.0.0.1:5173",
     "https://ais-dev-6vwao6q3r4hfmov7shg2s4-656123496123.asia-northeast1.run.app",
     "https://ais-pre-6vwao6q3r4hfmov7shg2s4-656123496123.asia-northeast1.run.app",
+    "https://cybershield-ai-ten-mu.vercel.app",
 ]
 
 _app_url = os.getenv("APP_URL", "").strip().rstrip("/")
