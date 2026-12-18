@@ -281,6 +281,36 @@ export default function App() {
     setBackendHealth(result);
   };
 
+  
+  // Automatically check backend health after authentication
+  useEffect(() => {
+    if (!session?.user?.id) return;
+
+    let isCurrent = true;
+
+    const runAutomaticHealthCheck = async () => {
+      const targetUrl = DEFAULT_BACKEND_URL;
+
+      setBackendHealth((prev) => ({
+        ...prev,
+        status: 'checking',
+        baseUrl: targetUrl,
+      }));
+
+      const result = await checkBackendHealth(targetUrl);
+
+      if (isCurrent) {
+        setBackendHealth(result);
+      }
+    };
+
+    void runAutomaticHealthCheck();
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [session?.user?.id]);
+
   const handleUpdateBaseUrl = (nextUrl: string) => {
     setBackendHealth((prev) => ({
       ...prev,
